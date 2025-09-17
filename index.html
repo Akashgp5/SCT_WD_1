@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Navigation Menu</title>
+  <style>
+    /* Reset some default styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      min-height: 200vh; /* So scrolling works */
+    }
+
+    /* Fixed Navigation Bar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgb(138, 12, 40);
+      padding: 20px 40px;
+      transition: all 0.3s ease;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .navbar.scrolled {
+      background: #9681e8;
+      box-shadow: 0 4px 8px rgba(154, 11, 11, 0.1);
+      padding: 10px 40px;
+    }
+
+    .navbar .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #6e467b;
+    }
+
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    .navbar ul li {
+      position: relative;
+    }
+
+    .navbar ul li a {
+      text-decoration: none;
+      color: #795779;
+      font-size: 1rem;
+      transition: color 0.3s ease;
+      padding: 5px;
+    }
+
+    .navbar ul li a:hover {
+      color: #76258c;
+      border-bottom: 2px solid #007bff;
+    }
+
+    /* Page Content Placeholder */
+    .content {
+      padding-top: 100px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="logo">MySite</div>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="content">
+    <h1>Welcome to the Page</h1>
+    <p>Scroll down to see the navigation bar change style.</p>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur et libero nec justo laoreet dignissim.</p>
+    <!-- Add more content to enable scrolling -->
+    <p style="margin-top: 1000px;">Bottom of page content here.</p>
+  </div>
+
+  <script>
+    // Scroll event listener to toggle class
+    const navbar = document.getElementById("navbar");
+
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add("scrolled");
+      } else {
+        navbar.classList.remove("scrolled");
+      }
+    });
+  </script>
+</body>
+</html>
